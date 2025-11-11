@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es" data-app="etm-academy">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ETM Colombia Academy — Plataforma de Capacitación</title>
+  <meta name="description" content="Academia ETM Colombia: cursos en video con acceso para clientes, capítulos, foro y progreso.">
+  <link rel="icon" href="https://etmcolombia.com.co/wp-content/uploads/2023/10/Logo-ETM-Colombia.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+
+<body id="top" data-auth="false" data-theme="dark" data-brand="ETM Colombia">
+  <div class="neon-corners" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ========================== HEADER ========================== -->
+  <header class="main-header" role="banner">
+    <div class="logo">
+      <a href="#view-onboarding" class="brand" aria-label="Inicio ETM Colombia Academy" data-goto="view-onboarding">
+        <img src="https://etmcolombia.com.co/wp-content/uploads/2023/10/Logo-ETM-Colombia.png" alt="Logo ETM Colombia" />
+      </a>
+      <a href="https://galga.mx" target="_blank" rel="noopener" aria-label="Galga">
+        <img src="https://galga.mx/cdn/shop/files/logo_blanco_web.png?height=140&v=1758567562" alt="Logo Galga" />
+      </a>
+      <div class="brand-text">
+        <h1>ETM Colombia Academy</h1>
+        <small class="tagline">Capacitación técnica · Tejido · Bordado · Mantenimiento · Calibración</small>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="#view-categories" class="nav-link active" data-goto="view-categories" data-auth-required="true">Explorar</a>
+      <a href="#view-dashboard" class="nav-link" data-goto="view-dashboard" data-auth-required="true">Mi perfil</a>
+      <a href="#view-auth" id="nav-auth" class="nav-link nav-auth" data-goto="view-auth" aria-controls="view-auth" aria-expanded="false">Ingresar</a>
+
+      <!-- Menú de usuario -->
+      <div id="user-menu" class="user-menu hidden" aria-label="Menú de usuario">
+        <button id="user-menu-btn" class="userchip" aria-haspopup="true" aria-expanded="false" aria-controls="user-dropdown">
+          <span class="greet">Hola, <strong id="user-firstname">Daniel</strong></span>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z" fill="currentColor"/></svg>
+        </button>
+        <div id="user-dropdown" class="dropdown hidden" role="menu">
+          <a href="#view-dashboard" role="menuitem" class="dropdown-item" data-goto="view-dashboard">Mi perfil</a>
+          <button id="btn-logout" role="menuitem" class="dropdown-item" data-logout>Cerrar sesión</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========================== ONBOARDING ========================== -->
+  <section id="view-onboarding" class="view active" role="region" aria-labelledby="ob-title" data-view="onboarding" data-intro>
+    <div class="maxwrap ob">
+      <header class="ob-hero glass">
+        <h2 id="ob-title">Bienvenido</h2>
+        <p class="muted lead">
+          Esta es la <b>Academia Oficial de ETM Colombia</b>. Aquí podrás ver cursos en video, 
+          llevar tu <b>progreso</b>, participar en <b>foros por capítulo</b> y guardar <b>favoritos</b>.
+        </p>
+        <ul class="steps">
+          <li><b>1.</b> Inicia sesión</li>
+          <li><b>2.</b> Explora categorías</li>
+          <li><b>3.</b> Aprende y registra tu avance</li>
+        </ul>
+        <div class="ob-actions">
+          <a class="btn primary" href="#view-auth" data-goto="view-auth">Comenzar</a>
+          <button class="btn ghost" id="ob-skip">Ver explorar</button>
+        </div>
+      </header>
+      <div class="ob-grid">
+        <article class="ob-card">
+          <h3>Interfaz clara</h3>
+          <p>Layout gris grafito con acentos neón. Todo con foco y navegación por teclado.</p>
+        </article>
+        <article class="ob-card">
+          <h3>Favoritos</h3>
+          <p>Agrega cursos con ❤ y consúltalos en tu panel.</p>
+        </article>
+        <article class="ob-card">
+          <h3>Foro y progreso</h3>
+          <p>Los comentarios y el avance se guardan automáticamente en este navegador.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ VISTAS ============================ -->
+  <main id="app-views" role="main">
+    <!-- EXPLORAR -->
+    <section id="view-categories" class="view" role="region" aria-labelledby="cats-title" data-view="categories" data-requires-auth="true">
+      <div class="auth-guard" role="dialog" aria-labelledby="guard-title" aria-describedby="guard-desc">
+        <div class="guard-card">
+          <h3 id="guard-title">Explorar requiere acceso</h3>
+          <p id="guard-desc" class="muted">Inicia sesión para ver categorías, cursos y capítulos.</p>
+          <div class="guard-actions">
+            <a class="btn small" href="#view-auth" data-goto="view-auth">Ingresar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="maxwrap">
+        <header class="view-head">
+          <h2 id="cats-title">Explorar</h2>
+          <div class="searchbar" role="search">
+            <input id="search" placeholder="Buscar cursos, capítulos, palabras clave…" aria-label="Buscar" />
+            <button class="btn small" id="search-btn" type="button">Buscar</button>
+          </div>
+        </header>
+
+        <section class="glass intro">
+          <p class="muted">
+            En <b>ETM Colombia</b>, junto con nuestros aliados de <b>Galga</b>, nos tomamos en serio la 
+            <b>atención personalizada</b>. Por eso creamos esta plataforma con cursos <b>paso a paso</b> para que
+            puedas aprender a tu ritmo, resolver dudas y dominar tu máquina con libertad. <b>No</b> reemplaza a un
+            técnico cuando lo necesites; es tu base para ser más autónomo, entender mejor tus procesos y tomar 
+            mejores decisiones en <b>tejido, bordado, mantenimiento y calibración</b>.
+          </p>
+          <p class="muted">
+            Usa el <b>corazón</b> para guardar favoritos (¡ahora brilla!), filtra por nivel y entra a cada curso.
+            El <b>progreso</b> se marca automáticamente cuando terminas cada video, y también puedes marcarlo manualmente.
+          </p>
+        </section>
+
+        <section class="recommendations" aria-labelledby="rec-title">
+          <div class="section-head">
+            <h3 id="rec-title">Recomendados</h3>
+            <div class="filters">
+              <button class="chip active" data-filter="all">Todos</button>
+              <button class="chip" data-filter="basico">Básico</button>
+              <button class="chip" data-filter="intermedio">Intermedio</button>
+              <button class="chip" data-filter="avanzado">Avanzado</button>
+            </div>
+          </div>
+          <div class="course-grid" id="rec-grid"><!-- JS pinta cards --></div>
+          <p id="rec-empty" class="empty muted hidden">No hay cursos que coincidan con los filtros.</p>
+        </section>
+
+        <section aria-labelledby="cats-grid-title" class="cats-wrap">
+          <h3 id="cats-grid-title">Categorías</h3>
+          <div id="categories-grid" class="categories-grid"><!-- JS pinta categorías --></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- AUTH -->
+    <section id="view-auth" class="view" role="region" aria-labelledby="auth-title" data-view="auth">
+      <div class="auth-wrapper maxwrap">
+        <form class="auth-card" id="login-form" novalidate aria-describedby="login-help">
+          <h3>Iniciar sesión</h3>
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input id="login-email" name="email" type="email" required placeholder="tu@correo.com" autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="login-pass">Contraseña</label>
+            <input id="login-pass" name="password" type="password" required placeholder="••••••••" autocomplete="current-password" minlength="6" />
+          </div>
+          <div id="login-help" class="help muted center">Acceso exclusivo para clientes autorizados.</div>
+          <button class="btn primary block" type="submit">Entrar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- DETALLE CATEGORÍA -->
+    <section id="view-category-detail" class="view" role="region" aria-labelledby="catd-title" data-view="category-detail" data-requires-auth="true">
+      <div class="auth-guard">
+        <div class="guard-card">
+          <h3>Acceso restringido</h3>
+          <p class="muted">Inicia sesión para consultar los cursos de esta categoría.</p>
+          <div class="guard-actions">
+            <a class="btn small" href="#view-auth" data-goto="view-auth">Ingresar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="maxwrap">
+        <nav class="breadcrumbs" aria-label="Ruta de navegación">
+          <ol>
+            <li><a href="#view-categories" data-goto="view-categories">Explorar</a></li>
+            <li aria-current="page"><span id="bc-category">—</span></li>
+          </ol>
+        </nav>
+
+        <header class="cat-hero">
+          <div class="cat-info">
+            <h2 id="catd-title">Categoría: <span id="cat-title">—</span></h2>
+            <p id="cat-desc" class="muted">—</p>
+          </div>
+          <div class="cat-actions">
+            <a class="btn ghost" href="#view-categories" data-goto="view-categories">← Volver</a>
+          </div>
+        </header>
+
+        <section aria-labelledby="cat-courses-title">
+          <h3 id="cat-courses-title">Cursos</h3>
+          <div id="courses-list" class="course-grid"><!-- JS --></div>
+          <p id="cat-empty" class="empty muted hidden">No hay cursos disponibles en esta categoría.</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- DETALLE CURSO -->
+    <section id="view-course-detail" class="view" role="region" aria-labelledby="course-title" data-view="course-detail" data-requires-auth="true">
+      <div class="auth-guard">
+        <div class="guard-card">
+          <h3>Acceso restringido</h3>
+          <p class="muted">Debes iniciar sesión para acceder al contenido del curso.</p>
+          <div class="guard-actions">
+            <a class="btn small" href="#view-auth" data-goto="view-auth">Ingresar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="maxwrap course-layout">
+        <aside class="sidebar" id="chapters-sidebar" aria-label="Capítulos del curso">
+          <div class="side-head">
+            <h3>Capítulos</h3>
+            <button class="fav-toggle tiny" id="course-fav-btn" aria-pressed="false" title="Agregar a Favoritos" aria-label="Agregar a favoritos">❤</button>
+          </div>
+          <ol id="chapters-list" class="chapters-list"><!-- JS --></ol>
+          <div class="side-meta">
+            <div class="pill" id="course-level">Nivel · —</div>
+            <div class="pill" id="course-duration">Duración · —</div>
+            <div class="pill" id="course-instructor">Instructor · —</div>
+          </div>
+          <div class="side-actions">
+            <a class="btn ghost block" href="#view-category-detail" data-goto="view-category-detail">← Volver</a>
+          </div>
+        </aside>
+
+        <div class="course-content">
+          <header class="course-head">
+            <div>
+              <h2 id="course-title">—</h2>
+              <p id="course-desc" class="muted">—</p>
+            </div>
+            <div class="progress-box" aria-live="polite">
+              <div class="progress-label">Progreso</div>
+              <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+              <span class="progress-percent" id="progress-percent">0% completado</span>
+            </div>
+          </header>
+
+          <!-- Contenedor dinámico de capítulos -->
+          <div id="chapters-container"><!-- JS renderiza artículos --></div>
+
+          <section class="course-policies" aria-labelledby="pol-title">
+            <h4 id="pol-title">Políticas del curso</h4>
+            <ul>
+              <li>Acceso personal e intransferible; se monitorean accesos por sesión.</li>
+              <li>Descarga del contenido deshabilitada en el reproductor.</li>
+              <li>Marca de agua visible y forense para disuasión y trazabilidad.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view" role="region" aria-labelledby="dash-title" data-view="dashboard" data-requires-auth="true">
+      <div class="auth-guard">
+        <div class="guard-card">
+          <h3>Acceso restringido</h3>
+          <p class="muted">Inicia sesión para ver tu perfil y tus cursos.</p>
+          <div class="guard-actions">
+            <a class="btn small" href="#view-auth" data-goto="view-auth">Ingresar</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="maxwrap dash">
+        <section class="glass profile" aria-labelledby="dash-title">
+          <h3 id="dash-title">Mi perfil</h3>
+          <div class="grid-3">
+            <div><b>Nombre:</b> <span id="dash-name">—</span></div>
+            <div><b>Email:</b> <span id="dash-email">—</span></div>
+            <div><b>Empresa:</b> <span id="dash-company">—</span></div>
+          </div>
+          <div class="chips small" id="dash-interests" aria-label="Intereses del usuario"></div>
+        </section>
+
+        <section class="glass my-courses">
+          <div class="dash-head">
+            <h3>Favoritos</h3>
+            <a class="btn ghost" href="#view-categories" data-goto="view-categories">Explorar más</a>
+          </div>
+          <div class="course-grid" id="dash-favorites"></div>
+        </section>
+
+        <section class="glass my-courses">
+          <div class="dash-head">
+            <h3>Continuar</h3>
+            <a class="btn ghost" href="#view-categories" data-goto="view-categories">Explorar</a>
+          </div>
+          <div class="course-grid" id="dash-continue"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="maxwrap footer-flex">
+      <p class="copyright">© 2025 ETM Colombia — Academia Oficial de Capacitación · En colaboración con Galga</p>
+      <div class="logos">
+        <img src="https://etmcolombia.com.co/wp-content/uploads/2023/10/Logo-ETM-Colombia.png" alt="ETM">
+        <img src="https://galga.mx/cdn/shop/files/logo_blanco_web.png?height=140&v=1758567562" alt="Galga">
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
